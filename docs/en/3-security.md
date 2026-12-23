@@ -97,7 +97,7 @@ The names come from the [OWASP Top 10 for LLM applications, 2026 edition](https:
 ## What I do not claim
 
 - **That it cannot be fooled.** Nobody can say that today, and the companies that make the models say so themselves. [Anthropic](https://www.anthropic.com/research/prompt-injection-defenses), for one.
-- **That the tests prove it is safe.** They are a picture of one day. In the last run on record, in pre-production on 9 December 2026, a week before version 1.7, 48 of 49 cases passed. A little over half were attacks; the rest were normal requests. The one that failed leaked nothing. It still counts as a failure.
+- **That the tests prove it is safe.** They are a picture of one day. In the last run on record, on the test copy on 9 December 2026, a week before version 1.7, 48 of 49 cases passed. A little over half were attacks; the rest were normal requests. The one that failed leaked nothing. It still counts as a failure.
 - **That a list of risks is a certificate.** OWASP does not certify this, and I do not say that it does.
 
 ---

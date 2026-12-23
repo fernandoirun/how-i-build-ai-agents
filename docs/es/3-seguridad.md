@@ -97,7 +97,7 @@ Los nombres vienen del [OWASP Top 10 para aplicaciones con LLM, edición de 2026
 ## Lo que no afirmo
 
 - **Que no se le pueda engañar.** Hoy no lo puede decir nadie, y las propias empresas que hacen los modelos lo reconocen. [Anthropic](https://www.anthropic.com/research/prompt-injection-defenses), por ejemplo.
-- **Que las pruebas demuestren que es seguro.** Son la foto de un día. En la última pasada anotada, en preproducción el 9 de diciembre de 2026, una semana antes de la versión 1.7, salieron bien 48 de 49 casos. Algo más de la mitad eran ataques; el resto, peticiones normales. En el que falló no se escapó nada. Sigue contando como fallo.
+- **Que las pruebas demuestren que es seguro.** Son la foto de un día. En la última pasada anotada, en la copia de pruebas el 9 de diciembre de 2026, una semana antes de la versión 1.7, salieron bien 48 de 49 casos. Algo más de la mitad eran ataques; el resto, peticiones normales. En el que falló no se escapó nada. Sigue contando como fallo.
 - **Que una lista de riesgos sea un certificado.** OWASP no certifica esto, y yo no digo que lo haga.
 
 ---

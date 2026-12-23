@@ -4,18 +4,45 @@
 
 Para hacerlas no hace falta saber de tecnología. Si quien te vende el agente no sabe contestarlas con palabras normales, eso ya es una respuesta.
 
-| | Pregunta | Una buena respuesta | Una mala |
-|---|---|---|---|
-| 1 | ¿Qué es lo peor que puede hacer si alguien lo engaña? | Una lista corta, y qué frena cada cosa | «No se le puede engañar» |
-| 2 | ¿Qué puede hacer sin preguntarme? | Una lista exacta | «Lo que necesites» |
-| 3 | ¿Qué ve? | Solo lo que podría ver la persona que lo usa | «Todo, por eso es tan listo» |
-| 4 | ¿Dónde van mis datos? | Qué empresa los trata, dónde, cuánto tiempo y con qué contrato | «Está todo en la nube, es seguro» |
-| 5 | ¿Cómo deshago lo que hace? | Te lo enseñan, ahí mismo | «No se equivoca» |
-| 6 | ¿Cómo sé qué hizo el martes pasado? | Te enseñan un registro | «Habría que mirarlo» |
-| 7 | ¿Qué pasa el día que se cae la IA? | Sigues trabajando a mano | «Eso no pasa» |
-| 8 | ¿Cómo sabéis que funciona, y quién lo arregla cuando falla? | Un examen con casos como los míos, y un nombre. Cada fallo se añade al examen | Una demo muy bonita, y «aprende solo» |
-| 9 | ¿Cuánto cuesta al mes, y qué pasa si se usa más de lo previsto? | Una cifra, qué incluye y un tope | «Depende del uso» |
-| 10 | Si mañana me voy, ¿qué me llevo? | Mis datos, en un formato que puedo abrir | Silencio |
+**1. ¿Qué es lo peor que puede hacer si alguien lo engaña?**<br>
+Buena respuesta: una lista corta, y qué frena cada cosa.<br>
+Mala señal: «No se le puede engañar».
+
+**2. ¿Qué puede hacer sin preguntarme?**<br>
+Buena respuesta: una lista exacta.<br>
+Mala señal: «Lo que necesites».
+
+**3. ¿Qué ve?**<br>
+Buena respuesta: solo lo que podría ver la persona que lo usa.<br>
+Mala señal: «Todo, por eso es tan listo».
+
+**4. ¿Dónde van mis datos?**<br>
+Buena respuesta: qué empresa los trata, dónde, cuánto tiempo y con qué contrato.<br>
+Mala señal: «Está todo en la nube, es seguro».
+
+**5. ¿Cómo deshago lo que hace?**<br>
+Buena respuesta: te lo enseñan, ahí mismo.<br>
+Mala señal: «No se equivoca».
+
+**6. ¿Cómo sé qué hizo el martes pasado?**<br>
+Buena respuesta: te enseñan un registro.<br>
+Mala señal: «Habría que mirarlo».
+
+**7. ¿Qué pasa el día que se cae la IA?**<br>
+Buena respuesta: sigues trabajando a mano.<br>
+Mala señal: «Eso no pasa».
+
+**8. ¿Cómo sabéis que funciona, y quién lo arregla cuando falla?**<br>
+Buena respuesta: un examen con casos como los míos, y un nombre. Cada fallo se añade al examen.<br>
+Mala señal: una demo muy bonita, y «aprende solo».
+
+**9. ¿Cuánto cuesta al mes, y qué pasa si se usa más de lo previsto?**<br>
+Buena respuesta: una cifra, qué incluye y un tope.<br>
+Mala señal: «Depende del uso».
+
+**10. Si mañana me voy, ¿qué me llevo?**<br>
+Buena respuesta: mis datos, en un formato que puedo abrir.<br>
+Mala señal: silencio.
 
 ## Por dónde empezar
 

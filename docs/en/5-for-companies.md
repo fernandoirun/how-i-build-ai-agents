@@ -4,18 +4,45 @@
 
 You do not need to know about technology to ask these. If the person selling you the agent cannot answer in plain words, that is already an answer.
 
-| | Ask | A good answer | A bad one |
-|---|---|---|---|
-| 1 | What is the worst it can do if someone fools it? | A short list, and what stops each thing | "It can't be fooled" |
-| 2 | What can it do without asking me? | An exact list | "Whatever you need" |
-| 3 | What does it see? | Only what the person using it could see | "Everything, that's why it's so smart" |
-| 4 | Where does my data go? | Which company processes it, where, for how long, and under what contract | "It's all in the cloud, it's secure" |
-| 5 | How do I undo what it does? | They show you, on the spot | "It doesn't make mistakes" |
-| 6 | How do I find out what it did last Tuesday? | They show you a log | "We'd have to look into it" |
-| 7 | What happens the day the AI is down? | You keep working by hand | "That doesn't happen" |
-| 8 | How do you know it works, and who fixes it when it fails? | An exam with cases like mine, and a name. Each failure is added to the exam | A very nice demo, and "it learns by itself" |
-| 9 | What does it cost a month, and what if we use it more than planned? | A figure, what it includes, and a cap | "It depends on usage" |
-| 10 | If I leave tomorrow, what do I take with me? | My data, in a format I can open | Silence |
+**1. What is the worst it can do if someone fools it?**<br>
+Good answer: a short list, and what stops each thing.<br>
+Bad sign: "It can't be fooled".
+
+**2. What can it do without asking me?**<br>
+Good answer: an exact list.<br>
+Bad sign: "Whatever you need".
+
+**3. What does it see?**<br>
+Good answer: only what the person using it could see.<br>
+Bad sign: "Everything, that's why it's so smart".
+
+**4. Where does my data go?**<br>
+Good answer: which company processes it, where, for how long, and under what contract.<br>
+Bad sign: "It's all in the cloud, it's secure".
+
+**5. How do I undo what it does?**<br>
+Good answer: they show you, on the spot.<br>
+Bad sign: "It doesn't make mistakes".
+
+**6. How do I find out what it did last Tuesday?**<br>
+Good answer: they show you a log.<br>
+Bad sign: "We'd have to look into it".
+
+**7. What happens the day the AI is down?**<br>
+Good answer: you keep working by hand.<br>
+Bad sign: "That doesn't happen".
+
+**8. How do you know it works, and who fixes it when it fails?**<br>
+Good answer: an exam with cases like mine, and a name. Each failure is added to the exam.<br>
+Bad sign: a very nice demo, and "it learns by itself".
+
+**9. What does it cost a month, and what if we use it more than planned?**<br>
+Good answer: a figure, what it includes, and a cap.<br>
+Bad sign: "It depends on usage".
+
+**10. If I leave tomorrow, what do I take with me?**<br>
+Good answer: my data, in a format I can open.<br>
+Bad sign: silence.
 
 ## Where to start
 

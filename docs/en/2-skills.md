@@ -19,7 +19,7 @@ There is a complete one in this repository: [`example/quote-draft`](../../exampl
 
 Because everything you put in front of a model competes for its attention, and you pay for it in every message.
 
-In the beauty centre's assistant, measured in the pre-production version:
+In the beauty centre's assistant, measured in the copy where we try changes:
 
 | What the model reads | Characters |
 |---|---|

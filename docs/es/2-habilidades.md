@@ -19,7 +19,7 @@ Hay una completa en este repositorio, en inglés: [`example/quote-draft`](../../
 
 Porque todo lo que le pones delante a un modelo compite por su atención, y lo pagas en cada mensaje.
 
-En el asistente del centro de estética, medido en la versión de preproducción:
+En el asistente del centro de estética, medido en la copia donde probamos los cambios:
 
 | Lo que lee el modelo | Caracteres |
 |---|---|
