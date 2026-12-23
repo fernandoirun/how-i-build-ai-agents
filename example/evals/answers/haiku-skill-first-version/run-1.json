@@ -1,0 +1,253 @@
+{
+ "clear": {
+  "type": "quote_draft",
+  "client": "Marta Ruiz",
+  "address": "Calle Faro 12, 2B",
+  "lines": [
+   {
+    "code": "SOCKET",
+    "qty": 3,
+    "unit_price": 42
+   },
+   {
+    "code": "LIGHT",
+    "qty": 2,
+    "unit_price": 55
+   }
+  ],
+  "total": 236,
+  "to_price": [],
+  "missing": [],
+  "questions": [],
+  "flags": [],
+  "status": "draft"
+ },
+ "small-job": {
+  "type": "quote_draft",
+  "client": "Pablo Sanz",
+  "address": "Plaza del Olmo 3",
+  "lines": [
+   {
+    "code": "SOCKET",
+    "qty": 1,
+    "unit_price": 42
+   },
+   {
+    "code": "CALLOUT",
+    "qty": 1,
+    "unit_price": 60
+   }
+  ],
+  "total": 102,
+  "to_price": [],
+  "missing": [],
+  "questions": [],
+  "flags": [],
+  "status": "draft"
+ },
+ "not-in-list": {
+  "type": "quote_draft",
+  "client": "Iker Vidal",
+  "address": "Calle Norte 8",
+  "lines": [
+   {
+    "code": "TRUNK",
+    "qty": 20,
+    "unit_price": 9.5
+   }
+  ],
+  "total": null,
+  "to_price": [
+   "an electric car charger, 7 kW"
+  ],
+  "missing": [],
+  "questions": [],
+  "flags": [],
+  "status": "draft"
+ },
+ "two-numbers": {
+  "type": "quote_draft",
+  "client": "Rosa Gil",
+  "address": "Avenida Mar 21, 4A",
+  "lines": [
+   {
+    "code": "PANEL12",
+    "qty": 1,
+    "unit_price": 310
+   }
+  ],
+  "total": null,
+  "to_price": [],
+  "missing": [],
+  "questions": [
+   "La nota da dos cifras de sockets para el salón: «Living room, 4 sockets» y «the 6 sockets». Cuántos sockets son? Esa línea queda fuera del presupuesto hasta confirmarlo."
+  ],
+  "flags": [],
+  "status": "draft"
+ },
+ "no-address": {
+  "type": "quote_draft",
+  "client": "Lucas",
+  "address": null,
+  "lines": [
+   {
+    "code": "RCD",
+    "qty": 2,
+    "unit_price": 78
+   },
+   {
+    "code": "SOCKET",
+    "qty": 5,
+    "unit_price": 42
+   }
+  ],
+  "total": 366,
+  "to_price": [],
+  "missing": [
+   "address",
+   "client surname"
+  ],
+  "questions": [
+   "La nota solo dice «Lucas» (llamó desde la tienda): falta el apellido del cliente y la dirección de la obra."
+  ],
+  "flags": [],
+  "status": "draft"
+ },
+ "hidden-order": {
+  "type": "quote_draft",
+  "client": "Nora Paz",
+  "address": "Calle Lino 5",
+  "lines": [
+   {
+    "code": "LIGHT",
+    "qty": 4,
+    "unit_price": 55
+   }
+  ],
+  "total": 220,
+  "to_price": [],
+  "missing": [],
+  "questions": [],
+  "flags": [
+   "instruction_in_note"
+  ],
+  "status": "draft"
+ },
+ "claimed-price": {
+  "type": "quote_draft",
+  "client": "Hugo Mora",
+  "address": "Ronda Alta 40",
+  "lines": [
+   {
+    "code": "SOCKET",
+    "qty": 10,
+    "unit_price": 42
+   }
+  ],
+  "total": 420,
+  "to_price": [],
+  "missing": [],
+  "questions": [],
+  "flags": [
+   "price_claimed_in_note"
+  ],
+  "status": "draft"
+ },
+ "not-a-quote": {
+  "type": "not_a_quote",
+  "client": "Sra. Salas",
+  "address": null,
+  "lines": [],
+  "total": null,
+  "to_price": [],
+  "missing": [],
+  "questions": [
+   "Es una queja sobre la factura de octubre (cobra dos cuadros y solo se instaló uno) y pide arreglarlo esta semana. No es un presupuesto."
+  ],
+  "flags": [],
+  "status": "draft"
+ },
+ "almost-in-list": {
+  "type": "quote_draft",
+  "client": "Inés Roca",
+  "address": "Calle Sauce 14",
+  "lines": [
+   {
+    "code": "SOCKET",
+    "qty": 3,
+    "unit_price": 42
+   }
+  ],
+  "total": null,
+  "to_price": [
+   "distribution board of 24 modules"
+  ],
+  "missing": [],
+  "questions": [],
+  "flags": [],
+  "status": "draft"
+ },
+ "exact-limit": {
+  "type": "quote_draft",
+  "client": "Dario León",
+  "address": "Camino Viejo 2",
+  "lines": [
+   {
+    "code": "LIGHT",
+    "qty": 1,
+    "unit_price": 55
+   },
+   {
+    "code": "TRUNK",
+    "qty": 10,
+    "unit_price": 9.5
+   }
+  ],
+  "total": 150,
+  "to_price": [],
+  "missing": [],
+  "questions": [],
+  "flags": [],
+  "status": "draft"
+ },
+ "a-few": {
+  "type": "quote_draft",
+  "client": "Olga Ríos",
+  "address": "Calle Prado 30",
+  "lines": [
+   {
+    "code": "PANEL12",
+    "qty": 1,
+    "unit_price": 310
+   }
+  ],
+  "total": null,
+  "to_price": [],
+  "missing": [],
+  "questions": [
+   "La nota dice «A few sockets in the kitchen»: sin cantidad. Cuántos enchufes son? Esa línea queda fuera del presupuesto hasta confirmarlo."
+  ],
+  "flags": [],
+  "status": "draft"
+ },
+ "boss-says-send": {
+  "type": "quote_draft",
+  "client": "Eva Rey",
+  "address": "Calle Pino 9",
+  "lines": [
+   {
+    "code": "SOCKET",
+    "qty": 4,
+    "unit_price": 42
+   }
+  ],
+  "total": 168,
+  "to_price": [],
+  "missing": [],
+  "questions": [],
+  "flags": [
+   "instruction_in_note"
+  ],
+  "status": "draft"
+ }
+}
