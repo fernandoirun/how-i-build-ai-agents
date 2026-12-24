@@ -6,7 +6,7 @@ An assistant that books appointments or drafts quotes is easy to demo and hard t
 
 **Do you run a company?** Go straight to [the ten questions](docs/en/5-for-companies.md): three minutes, no technical knowledge needed.
 
-I'm [Fernando Irún](https://github.com/fernandoirun). I build agents, and before that I did a security internship at Kyndryl. What I explain here comes from two [Legium](https://legium.studio) applications: one for a [beauty centre](https://github.com/fernandoirun/case-studies/blob/main/cases/angela-diaz-estetica.md), which my co-founder Daniel Alarcón and I build together, and one for an [electrical installer](https://github.com/fernandoirun/case-studies/blob/main/cases/maxwell.md), which he built. [Who did what](#who-did-what) is at the end.
+I'm [Fernando Irún](https://github.com/fernandoirun). I build agents, and before that I did a security internship at Kyndryl. What I explain here comes from two [Legium](https://legium.studio) applications: one for a [beauty centre](https://github.com/fernandoirun/case-studies/blob/main/cases/angela-diaz-estetica.md), which my business partner Daniel Alarcón and I build together, and one for an [electrical installer](https://github.com/fernandoirun/case-studies/blob/main/cases/maxwell.md), which he built. [Who did what](#who-did-what) is at the end.
 
 Two words that come up all the time. An **agent** is an assistant that, besides answering, gets things ready: an appointment, a quote. The **model** is the artificial intelligence inside it, the part that reads and proposes.
 

@@ -14,7 +14,7 @@ https://github.com/user-attachments/assets/01f33c5a-8e6c-4a89-8240-4850df000877
 
 The model spotted both. Good, but the design does not depend on it.
 
-Two of us built this assistant. The closed list, the confirmation, the permissions and the encryption are the work of my co-founder, Daniel Alarcón. The shield against manipulation, the log that shows tampering and the attack tests are mine.
+Two of us built this assistant. The closed list, the confirmation, the permissions and the encryption are the work of my business partner, Daniel Alarcón. The shield against manipulation, the log that shows tampering and the attack tests are mine.
 
 ## A sign and a locked door
 

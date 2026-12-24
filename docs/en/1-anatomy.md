@@ -54,7 +54,7 @@ Moving or cancelling appointments, editing a client's data, and anything to do w
 
 ## A second kind of agent: the one that prepares documents
 
-An assistant chats. Other agents take a job and come back with the work done. In [Maxwell](https://github.com/fernandoirun/case-studies/blob/main/cases/maxwell.md), an electrical installer's technical office, the sketch of an electrical panel goes in and a clean diagram comes out. My co-founder Daniel Alarcón designed and built that engine, and it is a good example of how to split the work:
+An assistant chats. Other agents take a job and come back with the work done. In [Maxwell](https://github.com/fernandoirun/case-studies/blob/main/cases/maxwell.md), an electrical installer's technical office, the sketch of an electrical panel goes in and a clean diagram comes out. My business partner, Daniel Alarcón, designed and built that engine, and it is a good example of how to split the work:
 
 | Job | Who |
 |---|---|
