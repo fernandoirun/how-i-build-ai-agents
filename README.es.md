@@ -51,7 +51,7 @@ El ejemplo está en inglés.
 
 **No hay:** código de clientes, las instrucciones internas de sus asistentes, datos de nadie ni detalles que ayuden a atacarlos.
 
-Donde sí está el código: [approval-inbox-agent](https://github.com/fernandoirun/approval-inbox-agent) (prepara respuestas de correo y no puede enviar sin el visto bueno de una persona), [husk](https://github.com/fernandoirun/husk) (un agente mínimo) y [husksec](https://github.com/fernandoirun/husksec) (su capa de seguridad).
+Donde sí está el código: [approval-inbox-agent](https://github.com/fernandoirun/approval-inbox-agent) (prepara respuestas de correo y no puede enviar sin el visto bueno de una persona), [self-hosted-automation-stack](https://github.com/fernandoirun/self-hosted-automation-stack/blob/main/README.es.md) (la misma idea como servicio completo, con n8n, Postgres, copias y avisos), [husk](https://github.com/fernandoirun/husk) (un agente mínimo) y [husksec](https://github.com/fernandoirun/husksec) (su capa de seguridad).
 
 ## Quién hizo qué
 

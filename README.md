@@ -49,7 +49,7 @@ python tools/score.py                             # how did each model do?
 
 **Not here:** client code, the internal instructions of their assistants, anybody's data, or details that would help someone attack them.
 
-Where the code is open: [approval-inbox-agent](https://github.com/fernandoirun/approval-inbox-agent) (drafts email replies and cannot send without approval), [husk](https://github.com/fernandoirun/husk) (a minimal agent) and [husksec](https://github.com/fernandoirun/husksec) (its security layer).
+Where the code is open: [approval-inbox-agent](https://github.com/fernandoirun/approval-inbox-agent) (drafts email replies and cannot send without approval), [self-hosted-automation-stack](https://github.com/fernandoirun/self-hosted-automation-stack) (the same idea as a whole service, with n8n, Postgres, backups and alerts), [husk](https://github.com/fernandoirun/husk) (a minimal agent) and [husksec](https://github.com/fernandoirun/husksec) (its security layer).
 
 ## Who did what
 
