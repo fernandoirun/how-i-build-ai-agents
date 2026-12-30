@@ -1,8 +1,8 @@
 **[Leer en español](../es/1-anatomia.md)** · [Guide](../../README.md) · Next: [Skills](2-skills.md)
 
-# 1. What happens when you ask an agent for something
+# 1. How a request works
 
-"Move Cristina to Thursday at five, and write the WhatsApp to let her know." One sentence. This page follows it from the phone to the diary, because almost everything that makes an agent trustworthy happens around the model, not inside it. (The names in this guide are invented.)
+This page follows one request from the phone to the diary: "Move Cristina to Thursday at five, and write the WhatsApp to let her know." Almost everything that makes an agent trustworthy happens outside the model. The names in this guide are invented.
 
 https://github.com/user-attachments/assets/54afb69f-d9da-4563-99f3-ce93bbec668b
 
@@ -17,7 +17,7 @@ flowchart LR
   F -.-> H["Undo"]
 ```
 
-Only one of those boxes is artificial intelligence.
+In this diagram, only the model is artificial intelligence.
 
 ## Step by step
 
@@ -34,27 +34,25 @@ This is how it works in the assistant of [a beauty centre](https://github.com/fe
 | 7. The decision | **Person** | Yes or no. |
 | 8. Doing it | Program | It checks that the slot is free, applies the change, logs who did it, and keeps what it needs to undo it. |
 
-## The model has no hands
+## List of actions
 
-The model in this assistant has no tools. It cannot open files, browse, or run anything. All it can do is fill in a form asking for something to happen.
+The model in this assistant has no tools, so it can't open files, browse or run anything. It can only fill in a form asking for something to happen.
 
-And the form has a closed list: 66 types of action, some of them switched off for now. If something is not on the list, there is no way to ask for it. Giving someone access, deleting a client for good or sending a WhatsApp are not on it. **The safest action is the one that does not exist.**
+The form has a closed list with 66 types of action, some of them switched off for now. If something isn't on the list, there is no way to ask for it. Giving someone access, deleting a client for good and sending a WhatsApp aren't on it, so the assistant can't ask for them even if somebody fools it.
 
-So the rules are not advice to the model. They are code. In this video the assistant warns that the new time clashes with another appointment, the person confirms without reading it, and the program still says no:
+These rules are in the program's code, so the model can't skip them. In this video the assistant warns that the new time clashes with another appointment, the person confirms without reading it, and the program refuses anyway:
 
 https://github.com/user-attachments/assets/20920fa3-b780-4b3b-91f2-e2102fcbca2e
 
-## When it can act alone
+## Actions without confirmation
 
-Asking every time is safe, and tiring. People who confirm forty cards a day stop reading them.
+Asking every time is safe, but people who have to confirm forty cards a day stop reading them. So 9 of the 66 types can run without asking, but only if the person turns that on. They are small and easy to undo, like creating a label or an appointment. The app suggests it after several yeses in a row, and a single "no" resets the count.
 
-So 9 of the 66 types can run without asking, if the person turns that on. They are small and easy to undo, like creating a label or an appointment. The app suggests it after several yeses in a row, and a single "no" resets the count. Only the person can turn it on.
+Moving or cancelling appointments, editing a client's data, and anything to do with money or health always needs confirming. If the model is looking at a photo or a note written by someone else, every action needs confirming, even the ones that were automatic. The reason is in [Security](3-security.md).
 
-Moving or cancelling appointments, editing a client's data, and anything to do with money or health always needs confirming. And if the model is looking at a photo or a note written by someone else, every action needs confirming, even the ones that were automatic. [Security](3-security.md) explains why.
+## Agents that prepare documents
 
-## A second kind of agent: the one that prepares documents
-
-An assistant chats. Other agents take a job and come back with the work done. In [Maxwell](https://github.com/fernandoirun/case-studies/blob/main/cases/maxwell.md), an electrical installer's technical office, the sketch of an electrical panel goes in and a clean diagram comes out. My business partner, Daniel Alarcón, designed and built that engine, and it is a good example of how to split the work:
+Other agents take a job and come back with the work done. In [Maxwell](https://github.com/fernandoirun/case-studies/blob/main/cases/maxwell.md), an electrical installer's technical office, the sketch of an electrical panel goes in and a clean diagram comes out. My business partner, Daniel Alarcón, designed and built that engine, and it is a good example of how to split the work:
 
 | Job | Who |
 |---|---|
@@ -67,36 +65,32 @@ An assistant chats. Other agents take a job and come back with the work done. In
 
 https://github.com/user-attachments/assets/04d386de-d31b-4504-8f9e-cb839e2be62e
 
-The model never draws. It reads, which it does well, and the program draws, which has to come out the same every time.
+The model is good at reading the sketch, but it never draws. The program does that part, because the drawing has to come out the same every time.
 
-The last row matters most. The check in the fifth row proves that the drawing matches the data. It does not prove that the sketch was read correctly. A drawing can pass it and still be wrong. That is why uncertain readings are shown one by one, sorted by kind: this needs a decision, this is legible but odd, I can't read this, this is just a note.
+The check in the fifth row has a limit. It proves that the drawing matches the data, but if the sketch was read wrong, the drawing can pass and still be wrong. That is why a person looks at the uncertain readings one by one. They are sorted into four kinds: the ones that need a decision, the ones that are legible but odd, the ones the model can't read and the ones that are just a note.
 
-## Let the program do the sums
+## Calculations
 
-A language model writes a wrong total with the same confidence as a right one. So in Maxwell's quotes the code does the arithmetic, with exact decimals, and prefers to stop rather than guess:
+A language model can write a wrong total and sound just as sure as with a right one. In Maxwell's quotes the code does the arithmetic, with exact decimals, and if something isn't clear it stops instead of guessing:
 
-- "12.500" could be twelve thousand five hundred or twelve and a half. It is rejected, not guessed.
+- "12.500" could be twelve thousand five hundred or twelve and a half, so the program rejects it.
 - A line with a quantity and no price stays "to be priced", and the total is marked as incomplete.
-- If a written total does not match quantity by price, it warns. It does not fix it quietly.
+- If a written total does not match quantity by price, it warns you instead of quietly fixing it.
 
 https://github.com/user-attachments/assets/9cf15592-19df-42c2-a9a7-26fd37ce7b48
 
-<sub>In the two Maxwell videos, the screens and the documents come from the real app, on invented data. The AI's part was prepared beforehand, so they show how people work with it, not how long it takes or how often it is right.</sub>
+<sub>In the two Maxwell videos, the screens and the documents come from the real app, on invented data. The AI's part was prepared beforehand, so the videos don't show how long it takes or how often it is right.</sub>
 
-## Sometimes the answer is not AI
+## Parts without AI
 
-The beauty centre's daily summary (for example, "17 appointments, one birthday, a client who is usually late") uses no model. It is counted from the data. That makes it instant, free and incapable of making things up.
+The beauty centre's daily summary (for example, "17 appointments, one birthday, a client who is usually late") doesn't use a model. The program counts it from the data, so it's instant and free, and it can't make things up.
 
 Anthropic, the company behind Claude, gives [the same advice](https://www.anthropic.com/engineering/building-effective-agents): start with the simplest thing that works, and add an agent only when it improves the result.
 
-## And when it breaks
+## Failures
 
-It will: the model takes too long, the service goes down, the answer makes no sense. Three decisions, made before the first day:
-
-- **It says so**, in plain words.
-- **The app keeps working by hand.** The assistant is a shortcut, never the only door.
-- **It can be stopped.** Our team can pause the AI without stopping anything else. There is also a daily limit on calls, so a loop cannot turn into a bill.
+Sometimes the model will take too long, the service will go down or the answer won't make sense. We decided what happens then before the first day. The assistant says in plain words that it has failed, and the app keeps working by hand, because nothing depends only on the assistant. Our team can pause the AI without stopping anything else. There is also a daily limit on calls, so that a loop doesn't run up a big bill.
 
 ---
 
-Next: [2. Skills, or how to teach it a job](2-skills.md)
+Next: [2. Skills](2-skills.md)

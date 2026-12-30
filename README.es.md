@@ -2,37 +2,37 @@
 
 # Cómo construyo agentes de IA
 
-Hacer una demo de un asistente que da citas o prepara presupuestos es fácil. Lo difícil es poder fiarse de él en el día a día. Aquí cuento cómo trabajo para conseguirlo: qué puede hacer la IA, qué no, quién decide y cómo lo compruebo.
+En esta guía cuento cómo hago asistentes que dan citas o preparan presupuestos, y qué hago para que la gente se pueda fiar de ellos en el día a día: qué le dejo hacer a la IA, qué tiene que aprobar una persona y cómo lo pruebo.
 
-**¿Llevas una empresa?** Ve directo a [las diez preguntas](docs/es/5-para-empresas.md): tres minutos, sin saber de tecnología.
+Si llevas una empresa, ve directo a [las diez preguntas](docs/es/5-para-empresas.md). Se leen en tres minutos y no hace falta saber de tecnología.
 
 Soy [Fernando Irún](https://github.com/fernandoirun). Construyo agentes, y antes hice prácticas de seguridad en Kyndryl. Lo que cuento aquí sale de dos aplicaciones de [Legium](https://legium.studio): la de un [centro de estética](https://github.com/fernandoirun/case-studies/blob/main/cases/angela-diaz-estetica.es.md), que hacemos entre mi socio, Daniel Alarcón, y yo, y la de una [instaladora eléctrica](https://github.com/fernandoirun/case-studies/blob/main/cases/maxwell.es.md), que construyó él. Al final está [quién hizo qué](#quién-hizo-qué).
 
-Dos palabras que salen todo el rato. Un **agente** es un asistente que, además de contestar, prepara cosas: una cita, un presupuesto. El **modelo** es la inteligencia artificial que lleva dentro, la parte que lee y propone.
+Hay dos palabras que salen todo el rato. Un **agente** es un asistente que, además de contestar, prepara cosas como una cita o un presupuesto. El **modelo** es la inteligencia artificial que lleva dentro, la parte que lee y propone.
 
-**Alguien intenta engañar al asistente, dos veces** (29 segundos):
+Dos intentos de engañar al asistente (29 segundos):
 
 https://github.com/user-attachments/assets/88895d1e-74fd-4db6-b622-ffb5ff6c4c19
 
-## La guía entera en cinco líneas
+## Resumen
 
-1. **El modelo propone, el programa comprueba y una persona decide.**
-2. **Lo que alguien no puede ver no le llega al modelo.** Lo que no está no se puede escapar.
-3. **El texto de fuera es información, no órdenes.**
-4. **La acción más segura es la que no existe.**
-5. **Si se cae la IA, el trabajo sigue.**
+1. El modelo solo hace propuestas. El programa las comprueba y decide una persona.
+2. Al modelo no le llega nada que no pueda ver la persona que pregunta, así que no se le puede escapar.
+3. El texto que viene de fuera va marcado como información, porque puede traer órdenes falsas.
+4. Hay cosas que el asistente ni siquiera puede pedir, como borrar a una clienta para siempre o dar acceso a alguien.
+5. Si se cae la IA, se puede seguir trabajando a mano.
 
 ## Capítulos
 
 | | Qué hay | Se lee en |
 |---|---|---|
-| [1. Qué pasa cuando le pides algo](docs/es/1-anatomia.md) | Una petición, del móvil a la agenda, paso a paso | 5 min |
+| [1. Cómo funciona una petición](docs/es/1-anatomia.md) | Una petición, del móvil a la agenda, paso a paso | 5 min |
 | [2. Habilidades](docs/es/2-habilidades.md) | Cómo se le enseña un oficio a un agente, y cómo escribo cada una | 4 min |
-| [3. Seguridad](docs/es/3-seguridad.md) | Qué lo frena cuando alguien lo engaña, y qué no afirmo | 6 min |
-| [4. Pruebas](docs/es/4-pruebas.md) | Un examen con sus respuestas, y las tres veces que el examen estaba mal | 5 min |
+| [3. Seguridad](docs/es/3-seguridad.md) | Qué lo frena cuando alguien lo engaña, y sus límites | 6 min |
+| [4. Pruebas](docs/es/4-pruebas.md) | Un examen con sus respuestas, y lo que tuve que corregir en él | 5 min |
 | [5. Para empresas](docs/es/5-para-empresas.md) | Diez preguntas antes de meter un agente. Sin saber de tecnología | 3 min |
 
-Si me vas a entrevistar y tienes tres minutos: [quién hizo qué](#quién-hizo-qué), [lo que no afirmo](docs/es/3-seguridad.md#lo-que-no-afirmo) y [las tres veces que el examen estaba mal](docs/es/4-pruebas.md#el-examen-estaba-mal-tres-veces).
+Si solo tienes tres minutos, lee [quién hizo qué](#quién-hizo-qué), los [límites de la seguridad](docs/es/3-seguridad.md#límites) y los [errores del examen](docs/es/4-pruebas.md#errores-del-examen).
 
 ## Pruébalo
 
@@ -45,20 +45,18 @@ python tools/score.py                             # ¿cómo lo ha hecho cada mod
 
 El ejemplo está en inglés.
 
-## Qué hay aquí y qué no
+## Contenido
 
-**Hay:** el método, un ejemplo entero, vídeos de las aplicaciones reales funcionando con datos inventados y los límites que conozco.
+En este repositorio están el método, un ejemplo entero, vídeos de las aplicaciones reales funcionando con datos inventados y los límites que conozco. No están el código de los clientes, las instrucciones internas de sus asistentes, datos de nadie ni detalles que ayuden a atacarlos.
 
-**No hay:** código de clientes, las instrucciones internas de sus asistentes, datos de nadie ni detalles que ayuden a atacarlos.
-
-Donde sí está el código: [approval-inbox-agent](https://github.com/fernandoirun/approval-inbox-agent) (prepara respuestas de correo y no puede enviar sin el visto bueno de una persona), [self-hosted-automation-stack](https://github.com/fernandoirun/self-hosted-automation-stack/blob/main/README.es.md) (la misma idea como servicio completo, con n8n, Postgres, copias y avisos), [husk](https://github.com/fernandoirun/husk) (un agente mínimo) y [husksec](https://github.com/fernandoirun/husksec) (su capa de seguridad).
+El código está abierto en [approval-inbox-agent](https://github.com/fernandoirun/approval-inbox-agent) (prepara respuestas de correo y no puede enviar sin el visto bueno de una persona), [self-hosted-automation-stack](https://github.com/fernandoirun/self-hosted-automation-stack/blob/main/README.es.md) (la misma idea como servicio completo, con n8n, Postgres, copias y avisos), [husk](https://github.com/fernandoirun/husk) (un agente mínimo) y [husksec](https://github.com/fernandoirun/husksec) (su capa de seguridad).
 
 ## Quién hizo qué
 
 - **El asistente del centro de estética.** Daniel hizo la primera versión: el chat, la lista cerrada de acciones con su confirmación, la memoria, los permisos y el cifrado. Yo hice las habilidades, las instrucciones actuales, el escudo contra la manipulación (sobre la base de Daniel, que ya trataba los datos de fuera como información), el registro que delata los cambios, las pruebas de ataque y las respuestas habladas.
 - **Maxwell.** Lo diseñó y lo construyó Daniel, incluido el motor que convierte bocetos en esquemas. Yo ayudé con los presupuestos de mantenimiento, la documentación y la parte comercial.
-- **Esta guía y su ejemplo.** Son míos: qué se cuenta, las decisiones y las pruebas. El texto y el código los he trabajado con Claude, y respondo de cada línea. Las aplicaciones también se programan con herramientas de IA, sobre todo Claude Code.
+- **Esta guía y su ejemplo.** Son míos: qué se cuenta, las decisiones y las pruebas.
 
 ## Licencia
 
-El código y el ejemplo, [MIT](LICENSE). Úsalos.
+El código y el ejemplo tienen licencia [MIT](LICENSE), así que puedes usarlos.
