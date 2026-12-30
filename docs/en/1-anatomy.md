@@ -2,7 +2,7 @@
 
 # 1. How a request works
 
-This page follows one request from the phone to the diary: "Move Cristina to Thursday at five, and write the WhatsApp to let her know." Almost everything that makes an agent trustworthy happens outside the model. The names in this guide are invented.
+The assistant that Daniel Alarcón and I make for [a beauty centre](https://github.com/fernandoirun/case-studies/blob/main/cases/angela-diaz-estetica.md) gets messages like this one: "Move Cristina to Thursday at five, and write the WhatsApp to let her know." Cristina is invented, but the rest is what version 1.7 does with it.
 
 https://github.com/user-attachments/assets/54afb69f-d9da-4563-99f3-ce93bbec668b
 
@@ -17,80 +17,38 @@ flowchart LR
   F -.-> H["Undo"]
 ```
 
-In this diagram, only the model is artificial intelligence.
+It can come as text, as a photo or as voice, which is turned into text on the app's own server. The program puts together what the model is going to read: its instructions, the last messages, the [skills](2-skills.md) that fit and the data that this person can see. Who this person is comes from the open session, and writing "I'm the owner" in the chat changes nothing.
 
-## Step by step
+The model fills in a form with a reply and the actions it would like to take, here just one, moving the appointment. The program checks that it's on the list, that the fields are right and that this person has permission, and writes a card with the change, where the model can only add a short reason. After the yes it still makes sure that Thursday at five is free, and then it moves the appointment, logs who did it and keeps what it needs to undo it.
 
-This is how it works in the assistant of [a beauty centre](https://github.com/fernandoirun/case-studies/blob/main/cases/angela-diaz-estetica.md), version 1.7.
-
-| Step | Who does it | What happens |
-|---|---|---|
-| 1. The message arrives | Program | Text, voice or a photo. Speech is turned into text on the app's own server. |
-| 2. Who is asking | Program | It comes from the open session, never from the message. Typing "I'm the owner" changes nothing. |
-| 3. What the model gets | Program | Its instructions, the data this person may see, the last messages, and only the detailed instructions that fit the task ([skills](2-skills.md)). |
-| 4. The proposal | **Model** | It answers with a form, not free text: a reply, and a list of actions it would like to take. |
-| 5. The check | Program | Is that action on the list? Are the fields right? Does this person have permission? |
-| 6. The confirmation card | Program | It writes the summary from the checked data. The model can add a short reason. |
-| 7. The decision | **Person** | Yes or no. |
-| 8. Doing it | Program | It checks that the slot is free, applies the change, logs who did it, and keeps what it needs to undo it. |
-
-## List of actions
-
-The model in this assistant has no tools, so it can't open files, browse or run anything. It can only fill in a form asking for something to happen.
-
-The form has a closed list with 66 types of action, some of them switched off for now. If something isn't on the list, there is no way to ask for it. Giving someone access, deleting a client for good and sending a WhatsApp aren't on it, so the assistant can't ask for them even if somebody fools it.
-
-These rules are in the program's code, so the model can't skip them. In this video the assistant warns that the new time clashes with another appointment, the person confirms without reading it, and the program refuses anyway:
+In this video the slot is taken and the assistant warns about it, but the person says yes without reading and the program refuses:
 
 https://github.com/user-attachments/assets/20920fa3-b780-4b3b-91f2-e2102fcbca2e
 
-## Actions without confirmation
+## The list of actions
 
-Asking every time is safe, but people who have to confirm forty cards a day stop reading them. So 9 of the 66 types can run without asking, but only if the person turns that on. They are small and easy to undo, like creating a label or an appointment. The app suggests it after several yeses in a row, and a single "no" resets the count.
+The model has no tools, only that form, and the form has a closed list of 66 types of action (some are switched off for now). Deleting a client for good isn't there, and neither is giving someone access or sending a WhatsApp, which is why Cristina's is only left written. Even if somebody fools the model, it has nowhere to ask for them.
 
-Moving or cancelling appointments, editing a client's data, and anything to do with money or health always needs confirming. If the model is looking at a photo or a note written by someone else, every action needs confirming, even the ones that were automatic. The reason is in [Security](3-security.md).
+If you have to confirm forty cards a day you stop reading them, and for that reason 9 of the 66 can run on their own when the person switches it on. They're things that are easy to undo, like creating a label or an appointment. The app offers it after several yeses in a row, and one no puts the count back to zero. Moving or cancelling an appointment always asks, and so does changing a client's details or anything with money or health. With a photo in front of it, or a note somebody else wrote, it asks for everything (the reason is in [Security](3-security.md)).
 
-## Agents that prepare documents
+When we add an action, its fields have to go in two places, and one of them is the list of what the AI can send. We forgot that one twice in the same week. The tests didn't notice because they use a fake AI, so we added one that goes through all the fields, and a few days later we still needed another commit for the same thing.
 
-Other agents take a job and come back with the work done. In [Maxwell](https://github.com/fernandoirun/case-studies/blob/main/cases/maxwell.md), an electrical installer's technical office, the sketch of an electrical panel goes in and a clean diagram comes out. My business partner, Daniel Alarcón, designed and built that engine, and it is a good example of how to split the work:
+## Maxwell
 
-| Job | Who |
-|---|---|
-| Reading a sketch with crossed-out lines and odd handwriting | Model |
-| Writing down what it saw, as structured data | Model |
-| Checking that data against the electrical rules | Program |
-| Drawing the plan (PDF and DXF) | Program |
-| Checking that every rating and label in the data is in the drawing | Program |
-| Deciding on the uncertain readings, and approving | Person |
+[Maxwell](https://github.com/fernandoirun/case-studies/blob/main/cases/maxwell.md) is for the technical office of an electrical installer. The sketch of an electrical panel goes in, with its crossed-out lines and its odd handwriting, and a clean diagram comes out in PDF and DXF. Daniel designed and built that engine. The model reads the sketch and writes down what it saw as data. The drawing is done by the program, because it has to come out the same every time, and before drawing it checks the data against the electrical rules. At the end it looks at whether every rating and every label is there.
 
 https://github.com/user-attachments/assets/04d386de-d31b-4504-8f9e-cb839e2be62e
 
-The model is good at reading the sketch, but it never draws. The program does that part, because the drawing has to come out the same every time.
+The problem is that this last check compares the drawing with the data. If the sketch was read wrong the diagram is wrong too, and it passes, so a person goes through the doubtful readings one by one.
 
-The check in the fifth row has a limit. It proves that the drawing matches the data, but if the sketch was read wrong, the drawing can pass and still be wrong. That is why a person looks at the uncertain readings one by one. They are sorted into four kinds: the ones that need a decision, the ones that are legible but odd, the ones the model can't read and the ones that are just a note.
-
-## Calculations
-
-A language model can write a wrong total and sound just as sure as with a right one. In Maxwell's quotes the code does the arithmetic, with exact decimals, and if something isn't clear it stops instead of guessing:
-
-- "12.500" could be twelve thousand five hundred or twelve and a half, so the program rejects it.
-- A line with a quantity and no price stays "to be priced", and the total is marked as incomplete.
-- If a written total does not match quantity by price, it warns you instead of quietly fixing it.
+In the quotes the code does the sums, with exact decimals, and if it gets "12.500" it rejects it because it could be twelve thousand five hundred or twelve and a half.
 
 https://github.com/user-attachments/assets/9cf15592-19df-42c2-a9a7-26fd37ce7b48
 
-<sub>In the two Maxwell videos, the screens and the documents come from the real app, on invented data. The AI's part was prepared beforehand, so the videos don't show how long it takes or how often it is right.</sub>
+You can't tell from these two videos how long the AI takes or how often it's right, because its part was prepared beforehand. The app is the real one, with invented data.
 
-## Parts without AI
+## Without AI
 
-The beauty centre's daily summary (for example, "17 appointments, one birthday, a client who is usually late") doesn't use a model. The program counts it from the data, so it's instant and free, and it can't make things up.
-
-Anthropic, the company behind Claude, gives [the same advice](https://www.anthropic.com/engineering/building-effective-agents): start with the simplest thing that works, and add an agent only when it improves the result.
-
-## Failures
-
-Sometimes the model will take too long, the service will go down or the answer won't make sense. We decided what happens then before the first day. The assistant says in plain words that it has failed, and the app keeps working by hand, because nothing depends only on the assistant. Our team can pause the AI without stopping anything else. There is also a daily limit on calls, so that a loop doesn't run up a big bill.
-
----
+The daily summary of the beauty centre ("17 appointments, one birthday, a client who is usually late") doesn't use a model, the program just counts. When the model fails the assistant says so and people keep working by hand in the app.
 
 Next: [2. Skills](2-skills.md)

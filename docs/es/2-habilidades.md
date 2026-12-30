@@ -2,7 +2,7 @@
 
 # 2. Habilidades
 
-Una habilidad (*skill*) es como una ficha de cocina para un agente de IA. Dice cuándo se usa, los pasos, lo que no se hace nunca y cómo saber que ha salido bien, y el agente solo abre la que le hace falta. En la práctica es [una carpeta con un fichero `SKILL.md`](https://agentskills.io/specification): una cabecera que dice para qué sirve y, debajo, las instrucciones.
+Una habilidad (*skill*) es [una carpeta con un fichero `SKILL.md`](https://agentskills.io/specification) donde pone cuándo toca hacer un trabajo, los pasos y lo que no se hace nunca.
 
 ```
 quote-draft/
@@ -11,20 +11,9 @@ quote-draft/
     └── price-list.md     solo se abre cuando hace falta
 ```
 
-Hay una completa en este repositorio, en inglés: [`example/quote-draft`](../../example/quote-draft/SKILL.md). La empresa es inventada, pero la habilidad funciona.
+Esa es la de [`example/quote-draft`](../../example/quote-draft/SKILL.md). Está entera, en inglés y para una empresa inventada.
 
-## Tamaño de las instrucciones
-
-No uso un solo texto largo porque todo lo que lee el modelo compite por su atención, y además se paga en cada mensaje.
-
-En el asistente del centro de estética, medido en la copia donde probamos los cambios:
-
-| Lo que lee el modelo | Caracteres |
-|---|---|
-| El núcleo: su papel, sus límites y una línea por habilidad | unos 20.000 |
-| Lo mismo con las 32 habilidades abiertas a la vez | unos 122.000 |
-
-El modelo ve siempre la lista de títulos y solo abre las habilidades que pide el encargo.
+El asistente del centro de estética tiene 32 en la copia de pruebas. Leerlas todas serían unos 122.000 caracteres en cada mensaje, que se pagan, así que lo que lee siempre son unos 20.000, con su papel, sus límites y una línea por habilidad, y de ahí abre la que le hace falta:
 
 ```mermaid
 flowchart LR
@@ -36,33 +25,22 @@ flowchart LR
   L --> R
 ```
 
-Si el modelo pide una habilidad que no tiene, el programa le vuelve a preguntar con ella cargada, pero solo una vez por mensaje, para que no dé vueltas en círculo. Las habilidades de la dueña no se le ofrecen a nadie más, aunque el modelo las pida.
+Si por el mensaje se ve qué trabajo es, la carga el programa y listo. Si no, el modelo tiene los títulos, pide una y el programa le vuelve a preguntar con ella cargada, una vez por mensaje como mucho para que no se quede dando vueltas. Las de la dueña no se le ofrecen a nadie más, aunque el modelo las pida.
+
+El problema es cuando no se carga lo que toca. En una demo le pedí al asistente que me llevara a una pantalla y no salió ni el botón, y resulta que el mapa de la aplicación solo le llegaba si se lo preguntabas con un «dónde está». Con un «llévame» no le llegaba nada. Eso ya está cambiado. Hubo otra frase, sobre las vacaciones del equipo, que no cargaba la habilidad del equipo, y se ha quedado como prueba.
 
 ## Cómo escribo una
 
-- En la descripción pongo cuándo se usa y cuándo no. Es lo único que se lee siempre, y de ella depende que la habilidad se use. La del ejemplo acaba diciendo que no sirve para facturas, quejas ni citas.
-- Pienso en la persona que va a recibir el resultado. La del ejemplo empieza por la encargada que lee el presupuesto en el móvil, entre dos llamadas. De ahí salen muchas de las reglas, por ejemplo que una duda siempre se tiene que enseñar.
-- Al lado de cada regla pongo el motivo. «No des un total parcial» se incumple con facilidad. «No des un total parcial, porque se lee como si fuera el precio» sirve también para los casos que no se me ocurrieron.
-- Cada habilidad hace un solo trabajo. Si necesita otra, lo dice y se cargan juntas. La de los plantones se trae la de la agenda.
-- La seguridad la dejo fuera de las habilidades, casi toda en el código. A veces una habilidad no se carga, y lo que protege los datos tiene que estar siempre.
-- Cada una necesita su examen, con al menos una petición del día a día que tiene que activarla y alguna parecida que no. En las habilidades más nuevas del centro, una prueba comprueba que esté la primera. A dos de las mías todavía les falta el suyo. Hay más sobre esto en [Pruebas](4-pruebas.md).
+Lo que más cuenta es la descripción, que es lo único que se lee siempre, y si está mal la habilidad no se abre. Pongo cuándo se usa y también cuándo no. La del ejemplo acaba diciendo que no es para facturas, quejas ni citas.
 
-## Errores
+Después pienso en quién va a leer el resultado. En el ejemplo es la encargada, que abre el presupuesto en el móvil entre dos llamadas, y por eso hay una regla que dice que las dudas se enseñan siempre. También pongo el motivo de cada regla. Si solo dice «no des un total parcial» es fácil que se la salte, y si dice que un total parcial se lee como si fuera el precio, le vale también para casos en los que yo no había pensado.
 
-Tres errores de verdad que acabaron en una regla con su prueba:
+Los permisos no van en la habilidad, van en el código, porque una habilidad puede no cargarse. Y todas deberían tener su examen, como el de [Pruebas](4-pruebas.md), pero a dos de las mías todavía les falta.
 
-- Al probar con el modelo real, una frase sobre las vacaciones del equipo no cargaba la habilidad del equipo. Ampliamos lo que la activa, y esa frase se quedó como prueba para siempre.
-- En un texto comercial de Legium se coló un servicio que no se había entregado. Desde entonces, cada afirmación se contrasta con su fuente antes de salir.
-- La del ejemplo de este repositorio ponía un aviso y no lo explicaba, y por eso perdió un examen contra unas instrucciones cortas. Los números están en el [capítulo 4](4-pruebas.md).
+## Las que uso yo
 
-## Habilidades que uso yo
+Para mi trabajo tengo unas cuantas, por ejemplo una que ordena carpetas, que primero hace un inventario, me enseña el plan y no mueve nada hasta que le digo que sí. Hay otra que cierra cada encargo con los próximos pasos, y tiene una prueba para ver que se calla después de una pregunta rápida.
 
-Para mi propio trabajo también tengo unas cuantas. Una hace que el agente compruebe los hechos y piense en quién va a recibir el resultado antes de empezar. Otra cierra cada encargo con próximos pasos que merezcan la pena, y una de sus pruebas comprueba que se calle tras una pregunta rápida. Hay una que documenta lo que montamos y otra que mantiene ordenadas las carpetas: empieza por un inventario, me enseña el plan y no mueve nada hasta que digo que sí.
-
-## Habilidades de otras personas
-
-Tu agente va a obedecer lo que diga una habilidad, así que instalar la de un desconocido es como ejecutar un programa suyo. [Anthropic recomienda](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) usar solo las de fuentes de confianza. Léela entera antes de instalarla, con sus ficheros adjuntos.
-
----
+Si vas a instalar una de otra persona léela entera antes, con sus adjuntos, porque tu agente va a hacer lo que ponga. [Anthropic recomienda](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) usar solo las de fuentes de confianza.
 
 Siguiente: [3. Seguridad](3-seguridad.md)

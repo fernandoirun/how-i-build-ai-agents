@@ -2,59 +2,41 @@
 
 # How I build AI agents
 
-This guide explains how I build assistants that book appointments or draft quotes, and what I do so that people can trust them every day. It covers what I let the AI do, what a person has to approve and how I test it.
+Somebody at a [beauty centre](https://github.com/fernandoirun/case-studies/blob/main/cases/angela-diaz-estetica.md) asks the assistant to move a client to Thursday, it leaves the change ready, and nothing moves until they press yes. Daniel Alarcón and I make that assistant at [Legium](https://legium.studio), our company, and most of this guide comes from it. The rest comes from the application of an [electrical installer](https://github.com/fernandoirun/case-studies/blob/main/cases/maxwell.md), which Daniel built.
 
-If you run a company, go straight to [the ten questions](docs/en/5-for-companies.md). They take three minutes and you don't need technical knowledge.
-
-I'm [Fernando Irún](https://github.com/fernandoirun). I build agents, and before that I did a security internship at Kyndryl. What I explain here comes from two [Legium](https://legium.studio) applications: one for a [beauty centre](https://github.com/fernandoirun/case-studies/blob/main/cases/angela-diaz-estetica.md), which my business partner Daniel Alarcón and I build together, and one for an [electrical installer](https://github.com/fernandoirun/case-studies/blob/main/cases/maxwell.md), which he built. [Who did what](#who-did-what) is at the end.
-
-I use two words all the time. An **agent** is an assistant that, besides answering, prepares things like an appointment or a quote. The **model** is the artificial intelligence inside it, the part that reads and proposes.
-
-Two attempts to fool the assistant (29 seconds):
+I'm [Fernando Irún](https://github.com/fernandoirun), and before this I did a security internship at Kyndryl, so there's a chapter about people trying to fool the agent. In this video they try twice (29 seconds, with invented data):
 
 https://github.com/user-attachments/assets/01f33c5a-8e6c-4a89-8240-4850df000877
 
-## Summary
-
-1. The model only makes proposals. The program checks them and a person decides.
-2. The model never receives what the person asking isn't allowed to see, so it can't leak it.
-3. Text that comes from outside is marked as information, because it can carry false instructions.
-4. There are things the assistant can't even ask for, like deleting a client for good or giving someone access.
-5. If the AI goes down, people can keep working by hand.
-
 ## Chapters
 
-| | You will find | Reading time |
-|---|---|---|
-| [1. How a request works](docs/en/1-anatomy.md) | One request, from the phone to the diary, step by step | 5 min |
-| [2. Skills](docs/en/2-skills.md) | How to teach an agent a job, and how I write each one | 4 min |
-| [3. Security](docs/en/3-security.md) | What stops it when somebody fools it, and its limits | 6 min |
-| [4. Testing](docs/en/4-testing.md) | An exam with its answers, and what I had to fix in it | 5 min |
-| [5. For companies](docs/en/5-for-companies.md) | Ten questions to ask before letting an agent in. No technical knowledge needed | 3 min |
+If you don't program and somebody wants to sell you an agent, go straight to [the ten questions](docs/en/5-for-companies.md).
 
-If you only have three minutes, read [who did what](#who-did-what), the [security limits](docs/en/3-security.md#limits) and the [mistakes in the exam](docs/en/4-testing.md#mistakes-in-the-exam).
+1. [How a request works](docs/en/1-anatomy.md)
+2. [Skills](docs/en/2-skills.md), which I use instead of one very long prompt
+3. [Security](docs/en/3-security.md)
+4. [Testing](docs/en/4-testing.md), with the exam where my skill did worse than a short prompt and [the mistakes I made marking it](docs/en/4-testing.md#mistakes-in-the-exam)
+5. [For companies](docs/en/5-for-companies.md)
 
-## Try it
+## The example
 
-[`example/`](example) has a complete skill for an invented electrical company, its price list, an exam of 12 cases and the answers of two models. It runs with Python, with no AI and no keys:
+The skill from that exam is in [`example/`](example). It drafts quotes for an invented electrical company, and it comes with the price list, the 12 cases and everything two models answered. You only need Python:
 
 ```bash
 python tools/check_skill.py example/quote-draft   # is the skill well written?
 python tools/score.py                             # how did each model do?
 ```
 
-## Contents
-
-This repository has the method, a full example, videos of the real applications running on invented data, and the limits I know of. It doesn't have client code, the internal instructions of their assistants, anybody's data, or details that would help someone attack them.
-
-The code is open in [approval-inbox-agent](https://github.com/fernandoirun/approval-inbox-agent) (drafts email replies and cannot send without approval), [self-hosted-automation-stack](https://github.com/fernandoirun/self-hosted-automation-stack) (the same idea as a whole service, with n8n, Postgres, backups and alerts), [husk](https://github.com/fernandoirun/husk) (a minimal agent) and [husksec](https://github.com/fernandoirun/husksec) (its security layer).
+I can't publish client code, but these agents are open. [approval-inbox-agent](https://github.com/fernandoirun/approval-inbox-agent) drafts replies to emails, and [self-hosted-automation-stack](https://github.com/fernandoirun/self-hosted-automation-stack) is the same idea with n8n, Postgres, backups and alerts. [husk](https://github.com/fernandoirun/husk) is a minimal one, and [husksec](https://github.com/fernandoirun/husksec) is husk with security tools.
 
 ## Who did what
 
-- **Beauty centre's assistant.** Daniel built the first version: the chat, the closed list of actions with its confirmation, the memory, the permissions and the encryption. I built the skills, the current instructions, the shield against manipulation (on Daniel's base, which already treated outside data as information), the log that shows tampering, the attack tests and the spoken replies.
-- **Maxwell.** Daniel designed and built it, including the engine that turns sketches into diagrams. I helped with maintenance quotes, documentation and the commercial side.
-- **This guide and its example.** They are mine: what it covers, the decisions and the tests.
+Daniel made the first version of the beauty centre's assistant, with the chat, the closed list of actions and its confirmation, the memory, the permissions and the encryption. I've done the skills, the instructions it has now, the log that shows tampering, the attack tests, the spoken replies and the shield against manipulation, which goes on top of what he had, because his version already treated outside data as information.
+
+The electrical installer is called Maxwell. Daniel designed and built their application, including the engine that turns sketches into diagrams, and I helped with the maintenance quotes, the documentation and the commercial side.
+
+What this guide covers, the decisions and the tests in the example are mine.
 
 ## Licence
 
-The code and the example are under the [MIT](LICENSE) licence, so you can use them.
+[MIT](LICENSE).

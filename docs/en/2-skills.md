@@ -2,7 +2,9 @@
 
 # 2. Skills
 
-A skill is like a recipe card for an AI agent. It says when to use it, the steps, what it should never do and how to tell it came out right, and the agent only opens the one it needs. In practice it is [a folder with a `SKILL.md` file](https://agentskills.io/specification): a header that says what it is for, and the instructions below.
+You pay for everything a model reads, and you pay for it again in every message. In our test copy the beauty centre's assistant has 32 skills, and with all of them open it would be about 122,000 characters each time. What it always reads is about 20,000, with its role, its limits and one line for each skill, and from there it opens the one it needs.
+
+A skill is [a folder with a `SKILL.md`](https://agentskills.io/specification) that explains one job, with when to use it, the steps and what it must never do. This one is complete in [`example/quote-draft`](../../example/quote-draft/SKILL.md), for a company that doesn't exist:
 
 ```
 quote-draft/
@@ -11,20 +13,7 @@ quote-draft/
     └── price-list.md     only opened when it is needed
 ```
 
-There is a complete one in this repository: [`example/quote-draft`](../../example/quote-draft/SKILL.md). The company is invented, but the skill works.
-
-## Prompt size
-
-Everything a model has to read competes for its attention, and you pay for it in every message. That is why I don't use one long prompt.
-
-In the beauty centre's assistant, measured in the copy where we try changes:
-
-| What the model reads | Characters |
-|---|---|
-| The core: role, limits, and a one-line entry per skill | about 20,000 |
-| The same with all 32 skills open at once | about 122,000 |
-
-The model always sees the list of titles and only opens the skills the task needs.
+If the program can see from the message which job it is, it loads the skill. If it can't, the model sees the titles and asks for one:
 
 ```mermaid
 flowchart LR
@@ -36,33 +25,22 @@ flowchart LR
   L --> R
 ```
 
-If the model asks for a skill it doesn't have, the program asks it again with that skill loaded, but only once per message, so that it can't go round in circles. The owner's skills aren't offered to anyone else, even if the model asks for them.
+Then the program asks it again with that skill loaded, once per message at most so it doesn't go round in circles. The owner's skills aren't offered to anybody else, even if the model asks for them.
+
+The annoying part is when the right thing doesn't get loaded. In a demo I asked the assistant to take me to a screen, and the button didn't even show up. It only got the map of the app if the sentence sounded like a question, like "where is…?", and with "take me to…" it got nothing. We changed that. A sentence about staff holidays didn't load the staff skill either, and that sentence is now one of the tests.
 
 ## How I write one
 
-- The description says when to use the skill and when not to. It is the only part that is always read, so it decides whether the skill gets used. The example ends with "Not for invoices, complaints or appointments".
-- I think about who will receive the result. The example starts with the manager who reads the quote on a phone, between calls. Many of the rules come from there, for example that a doubt always has to be shown.
-- I write the reason next to each rule. "Do not give a partial total" is easy to break. "Do not give a partial total: it gets read as the price" also covers the cases I did not think of.
-- Each skill does one job. If it needs another one, it says so and they are loaded together. The one for missed appointments brings the diary with it.
-- Security goes outside the skills, most of it in the code. Sometimes a skill doesn't get loaded, and what protects the data always has to be there.
-- Each skill needs an exam, with at least one everyday request that has to trigger it and some similar ones that must not. In the beauty centre's newest skills, a test checks that the first kind is there. Two of my own still don't have theirs. There is more about this in [Testing](4-testing.md).
+The description is what matters most, because it's the only part that's always read. I write when to use the skill and also when not to, and the one in the example ends with "Not for invoices, complaints or appointments".
 
-## Mistakes
+Then I think about who's going to read the result. In the example it's an office manager who opens the quote on her phone, between two calls, and that's where the rule that a doubt always has to be shown comes from. I also write down why each rule is there. "Do not give a partial total" is easy to break on its own, but if it says that a partial total gets read as the price, it works for cases I hadn't thought of.
 
-Three real mistakes that ended up as a rule with its own test:
+Permissions don't go in a skill, they go in the code, because some day the skill won't load. Every skill should have its own exam too, like the one in [Testing](4-testing.md), but two of mine still don't.
 
-- When we tested with the real model, a sentence about staff holidays did not load the staff skill. We widened its trigger and turned that sentence into a permanent test.
-- In one of Legium's own sales texts, a service that had not been delivered slipped in. Since then every claim is checked against its source before it goes out.
-- The example in this repository raised a warning and did not explain it, and because of that it lost an exam to a short prompt. The numbers are in [chapter 4](4-testing.md).
+## The ones I use
 
-## Skills I use myself
+I have a few for my own work. One keeps folders in order, and before moving anything it makes an inventory, shows me the plan and waits for my yes. Another one ends each job with next steps, and it has a test to check that it keeps quiet after a quick question.
 
-I also use skills in my own work. One makes the agent check the facts and think about who will receive the result before it starts. Another closes each job with next steps that are worth doing, and one of its tests checks that it stays quiet after a quick question. There is one that documents what we set up, and one that keeps folders in order: it starts with an inventory, shows me the plan, and moves nothing until I say yes.
-
-## Skills from other people
-
-Your agent will follow whatever a skill says, so installing one from someone you don't know is like running their program. [Anthropic recommends](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) using only skills from sources you trust. Read all of it before you install it, including the attached files.
-
----
+If you install somebody else's, read all of it first, with the attached files, because your agent is going to do what it says. [Anthropic recommends](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) using only the ones from sources you trust.
 
 Next: [3. Security](3-security.md)
